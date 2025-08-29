@@ -18,7 +18,7 @@ if choice == 1:
     print("4. Kurkure Momos  : 170            12. Mango Shake : 150")
     print("\n|| Main Course ||                        || Dessert ||")
     print("5. Dal Makhani   : 280            13. Rasmalai   : 80")
-    print("6. Shahi Paneer  : 320            14. Ice Cream  : 40")
+    print("6. Kadai Paneer  : 320            14. Ice Cream  : 40")
     print("7. Mix Veg       : 180            15. Pastry     : 35")
     print("8. Aloo 2 Pyaza  : 220            16. Rabree     : 90")
     print("\nHalf Plate = Half Price | GST Inclusive\n")
@@ -26,7 +26,7 @@ if choice == 1:
     prices = [180, 120, 120, 170, 280, 320, 180, 220,
               90, 120, 120, 150, 80, 40, 35, 90]
     dishes = ["Manchurian Dry", "French Fries", "Spring Rolls", "Kurkure Momos",
-              "Dal Makhani", "Shahi Paneer", "Mix Veg", "Aloo 2 Pyaza",
+              "Dal Makhani", "Kadai Paneer", "Mix Veg", "Aloo 2 Pyaza",
               "Fresh Lime", "Oreo Shake", "Banana Shake", "Mango Shake",
               "Rasmalai", "Ice Cream", "Pastry", "Rabree"]
 
@@ -47,21 +47,21 @@ if choice == 1:
     print("\nYour Bill: ₹", total)
 
     # ------ PAYMENT AFTER DINE-IN ------
-    print("\nProceed to Payment:")
-    name = input("Enter Your Name: ")
-    print("Payment Options:\n1. Credit Card\n2. Debit Card\n3. UPI")
-    method = int(input("Choose method: "))
-    if method in [1, 2]:
-        card = input("Enter Card Number: ")
-        cvv = input("Enter CVV: ")
-        otp = input("Enter OTP: ")
-    elif method == 3:
-        vpa = input("Enter UPI ID: ")
-        print("Approve in your UPI app within 5 minutes.")
-    else:
-        print("Invalid method.")
-        exit()
-    print(f"Thank You {name}, Your Payment of ₹{total} was Successful!")
+    # print("\nProceed to Payment:")
+    # name = input("Enter Your Name: ")
+    # print("Payment Options:\n1. Credit Card\n2. Debit Card\n3. UPI")
+    # method = int(input("Choose method: "))
+    # if method in [1, 2]:
+    #     card = input("Enter Card Number: ")
+    #     cvv = input("Enter CVV: ")
+    #     otp = input("Enter OTP: ")
+    # elif method == 3:
+    #     vpa = input("Enter UPI ID: ")
+    #     print("Approve in your UPI app within 5 minutes.")
+    # else:
+    #     print("Invalid method.")
+    #     exit()
+    # print(f"Thank You {name}, Your Payment of ₹{total} was Successful!")
 
 # ---------------- PAYMENT ----------------
 elif choice == 2:
@@ -84,6 +84,33 @@ elif choice == 2:
 
     print(f"Thank You {name}, Your Payment of ₹{amount} was Successful!")
 
+# # ---------------- BOOKING ----------------
+# elif choice == 3:
+#     print("\nWelcome to Booking System of Python Cafe")
+#     print("1. Room Booking\n2. Table Reservation\n3. Hall/Lawn Booking")
+#     b = int(input("Enter your choice: "))
+
+#     if b == 1:
+#         print("1. AC Single : 1200\n2. AC Double : 1500\n3. Non-AC Single: 800\n4. Non-AC Double: 1000")
+#         room = int(input("Choose Room: "))
+#         cost = [1200, 1500, 800, 1000]
+#         if 1 <= room <= 4:
+#             print(f"Great Choice! Pay ₹{cost[room-1]} at check-in.")
+#         else:
+#             print("Invalid choice.")
+#     elif b == 2:
+#         name = input("Enter Your Name: ")
+#         guests = int(input("No of Guests: "))
+#         time = input("Arrival Time: ")
+#         print(f"Dear {name}, Your Table for {guests} Guests is reserved at {time}.")
+#     elif b == 3:
+#         print("1. Lawn Booking\n2. Hall Booking\n3. Both")
+#         occ = int(input("Enter choice: "))
+#         if occ in [1, 2, 3]:
+#             print("Thank You! Your Booking is Successful.")
+#         else:
+#             print("Invalid choice.")
+
 # ---------------- BOOKING ----------------
 elif choice == 3:
     print("\nWelcome to Booking System of Python Cafe")
@@ -96,20 +123,58 @@ elif choice == 3:
         cost = [1200, 1500, 800, 1000]
         if 1 <= room <= 4:
             print(f"Great Choice! Pay ₹{cost[room-1]} at check-in.")
+            
+            # Payment Option
+            print("\n--- Payment Options ---")
+            print("1. UPI\n2. Debit/Credit Card\n3. Net Banking\n4. Pay at Counter")
+            pay = int(input("Choose Payment Method: "))
+            if pay in [1, 2, 3]:
+                print("Payment Successful ✅")
+            elif pay == 4:
+                print("Please pay at counter during check-in.")
+            else:
+                print("Invalid payment option.")
+
         else:
             print("Invalid choice.")
+
     elif b == 2:
         name = input("Enter Your Name: ")
         guests = int(input("No of Guests: "))
         time = input("Arrival Time: ")
         print(f"Dear {name}, Your Table for {guests} Guests is reserved at {time}.")
+        
+        # Payment Option
+        print("\n--- Payment Options ---")
+        print("1. UPI\n2. Debit/Credit Card\n3. Net Banking\n4. Pay at Counter")
+        pay = int(input("Choose Payment Method: "))
+        if pay in [1, 2, 3]:
+            print("Payment Successful ✅")
+        elif pay == 4:
+            print("Please pay at counter when you arrive.")
+        else:
+            print("Invalid payment option.")
+
     elif b == 3:
         print("1. Lawn Booking\n2. Hall Booking\n3. Both")
         occ = int(input("Enter choice: "))
         if occ in [1, 2, 3]:
             print("Thank You! Your Booking is Successful.")
+            
+            # Payment Option
+            print("\n--- Payment Options ---")
+            print("1. UPI\n2. Debit/Credit Card\n3. Net Banking\n4. Pay at Counter")
+            pay = int(input("Choose Payment Method: "))
+            if pay in [1, 2, 3]:
+                print("Payment Successful ✅")
+            elif pay == 4:
+                print("Please pay at counter.")
+            else:
+                print("Invalid payment option.")
         else:
             print("Invalid choice.")
+
+
 
 # ---------------- COMPLAINT ----------------
 elif choice == 4:
@@ -128,7 +193,7 @@ elif choice == 5:
     print("3. Spring Rolls   : 240")
     print("4. Kurkure Momos  : 240")
     print("5. Dal Makhani    : 240")
-    print("6. Shahi Paneer   : 240")
+    print("6. Kadai Paneer   : 240")
     print("7. Mix Veg        : 240")
     print("8. Aloo 2 Pyaza   : 240")
     print("9. Fresh Lime     : 240")
@@ -142,7 +207,7 @@ elif choice == 5:
     print("=========================================")
 
     dishes = ["Manchurian Dry", "French Fries", "Spring Rolls", "Kurkure Momos",
-              "Dal Makhani", "Shahi Paneer", "Mix Veg", "Aloo 2 Pyaza",
+              "Dal Makhani", "Kadai Paneer", "Mix Veg", "Aloo 2 Pyaza",
               "Fresh Lime", "Oreo Shake", "Banana Shake", "Mango Shake",
               "Rasmalai", "Ice Cream", "Pastry", "Rabree"]
     prices = [240] * 16
